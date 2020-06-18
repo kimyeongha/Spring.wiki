@@ -16,3 +16,7 @@ sql사용 했을때 전통적인jdbc와 비교했을떄 자동으로 connection 
 4개의 라이브러리 다운 받아서 pom 에 저장
 
 mybatis ,mybatis-spring ,spring-transaction, spring -jdbc
+
+mapper xml 파일을 저장해야 한다.(mybatis-spring이 여기서 사용!)or interface+annotation 
+
+sql과 그의 정보를 처리하는것을 정의  
