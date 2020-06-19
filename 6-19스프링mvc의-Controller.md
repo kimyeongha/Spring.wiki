@@ -41,4 +41,9 @@ public class SampleController {
 	
 	
 }`
-이것을 통해 우리는 주소가 http://localhost:8080/sample/아무값으로  주소를 통제 가능하다.
+
+
+이것을 통해 우리는 주소가 http://localhost:8080/controller/sample/아무값으로  주소를 통제 가능하다.  (여기서controller는 내가 tomcat에서 server 주소 controller까지 설정햇음.)
+
+
+
