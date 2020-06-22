@@ -20,5 +20,27 @@ Spring 전에
 
 4.###  컨트롤러 의sample/ex5.jsp 의 내용  >>>> <h2>SAMPLEDTO ${sampleDTO}</h2>  <h2>page ${page}</h2>   //sample 은 소문자!!
 ###  이렇게 하면 page가 DTO에 없어도 출력 가능 . DTO에 생성하긴 애매한 데이터를 이렇게 출력 함.
+
+## 그리고 또다른 데이터 전달 타입으로는 RedirectAttribute가 있다.
+일회성으로 데이터 전달 
+ controller에
+  ###  ` @GetMapping("/ex06") `
+### 	`  public String ex06(RedirectAttributes rttr) {`
+### 		`  rttr.addFlashAttribute("name", "kakaka");   `
+### 		`  return "redirect:ex06";  //return 할떄 redirect:을 꼭붙혀 줘야한다.`
+### 	`  }`
+하지만 redirect 방식으로는 controller > jsp 로 못감 controller > controller(forward)> jsp 방식밖에 안됨
+
+그러므로 
+ //redirect 방식으로 데이터 전달 
+###  `@GetMapping("/ex06")` 
+###  `public String ex06(RedirectAttributes rttr) {` 
+### ` rttr.addFlashAttribute("name", "kakaka");   //redirect방식이니까 뭐 그 전에데이터는 됫고 이거만 보내줘라`	 
+### `return "redirect:sample/ex07";  //return 할떄 redirect:을 꼭붙혀 줘야한다.`	  
+### ` }    //redirect 방식은 ex06>ex06 jsp로 못가니까 06 >07(forward) >07.jsp로` 
+### ` @GetMapping("/ex07")` 
+### ` public String ex07(@ModelAttribute("name") String name) {` 
+### ` return "sample/ex07";`	 
+### `} `  
 	
 
